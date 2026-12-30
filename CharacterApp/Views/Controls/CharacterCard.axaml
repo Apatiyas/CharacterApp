@@ -8,13 +8,12 @@
              x:Class="CharacterApp.Views.Controls.CharacterCard">
    
     
-    <Border Width="220" Height="170" Margin="8" Padding="12"
+    <Border Width="220" Height="220" Margin="8" Padding="12"
             BorderBrush="Gray" BorderThickness="1" CornerRadius="10">
         <StackPanel Spacing="6">
             <TextBlock Text="{Binding Name}" FontSize="20" FontWeight="Bold"/>
-            <TextBlock Text="{Binding Id, StringFormat='Уровень: {0}'}"/>
             <TextBlock Text="{Binding Class, StringFormat='Класс: {0}'}"/>
-            <TextBlock Text="{Binding Age, StringFormat='Уровень: {0}'}"/>
+            <TextBlock Text="{Binding Age, StringFormat='Возраст: {0}'}"/>
             <TextBlock Text="{Binding Description}" TextWrapping="Wrap"/>
         </StackPanel>
     </Border>

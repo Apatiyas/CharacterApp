@@ -4,15 +4,27 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="CharacterApp.Views.Page.CharacterHeroes"
-             xmlns:vm="clr-namespace:CharacterApp;assembly=ViewModel"
-             x:DataType="vm:CharacterHeroesViewModel"
+             xmlns:vm="using:CharacterApp.ViewModels.Page"
+             xmlns:controls="using:CharacterApp.Views.Controls"
+             xmlns:page="clr-namespace:CharacterApp.ViewModels.Page"
+             x:DataType="page:CharacterHeroesPageViewModel"
              >
 
- <DockPanel Margin="12">
-     
-     <TextBlock DockPanel.Dock="top" Text="Heroes"></TextBlock>
-     <ScrollViewer>
-         <ItemsControl ></ItemsControl>
-     </ScrollViewer>
- </DockPanel>    
+    <DockPanel Margin="12">
+        <TextBlock DockPanel.Dock="Top" Text="Герои" FontSize="26"/>
+        <ScrollViewer>
+            <ItemsControl ItemsSource="{Binding Characters}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <controls:CharacterCard/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel> 
 </UserControl>

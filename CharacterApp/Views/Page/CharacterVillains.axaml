@@ -2,7 +2,28 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:DataType="page:CharacterVillainsPageViewModel"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:controls="using:CharacterApp.Views.Controls"
+             xmlns:page="clr-namespace:CharacterApp.ViewModels.Page"
              x:Class="CharacterApp.Views.Page.CharacterVillains">
-    Welcome to Avalonia!
+  
+    <DockPanel Margin="12">
+        <TextBlock DockPanel.Dock="Top" Text="Злодеи" FontSize="26" Margin="8"/>
+        <ScrollViewer>
+            <ItemsControl ItemsSource="{Binding Characters}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <controls:CharacterCard/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+
 </UserControl>
