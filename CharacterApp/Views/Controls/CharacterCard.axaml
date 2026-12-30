@@ -1,0 +1,22 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:model="clr-namespace:CharacterApp.Models"
+             x:DataType="model:Character"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="CharacterApp.Views.Controls.CharacterCard">
+   
+    
+    <Border Width="220" Height="170" Margin="8" Padding="12"
+            BorderBrush="Gray" BorderThickness="1" CornerRadius="10">
+        <StackPanel Spacing="6">
+            <TextBlock Text="{Binding Name}" FontSize="20" FontWeight="Bold"/>
+            <TextBlock Text="{Binding Id, StringFormat='Уровень: {0}'}"/>
+            <TextBlock Text="{Binding Class, StringFormat='Класс: {0}'}"/>
+            <TextBlock Text="{Binding Age, StringFormat='Уровень: {0}'}"/>
+            <TextBlock Text="{Binding Description}" TextWrapping="Wrap"/>
+        </StackPanel>
+    </Border>
+
+</UserControl>
